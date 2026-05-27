@@ -1,0 +1,6 @@
+{
+  "name": "República Dominicana: Mi País, Mi Historia",
+  "description": "Un juego de aventura educativo e interactivo sobre la historia, geografía, cultura, economía y civismo de la República Dominicana.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

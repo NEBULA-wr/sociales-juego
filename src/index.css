@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-brand-blue: #002f6c;
+  --color-brand-red: #ce1126;
+  --color-gold-accent: #f59e0b;
+}
+
+/* Highly polished animations and retro map lines */
+@keyframes pulseGlow {
+  0% { transform: scale(1); opacity: 0.9; box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5); }
+  70% { transform: scale(1.05); opacity: 1; box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+  105% { transform: scale(1); opacity: 0.9; box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+
+.pin-animation {
+  animation: pulseGlow 2.5s infinite;
+}
+
+/* Custom scrollbar to match our premium slate aesthetic */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #090d16;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f59e0b;
+}
+
