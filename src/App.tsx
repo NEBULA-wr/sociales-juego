@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { UserState, QuizQuestion, LeaderboardEntry, ChatMessage, LocationId } from './types';
 import { QUESTIONS_POOL } from './data/questions';
 import { playSound, getMuteState } from './components/AudioEngine';
+import fondoBg from './assets/images/fondo.png';
 import { TabScreens } from './components/TabScreens';
 import { LocationExplorers } from './components/LocationExplorers';
 import { AdventureModal } from './components/AdventureModal';
@@ -10,6 +11,7 @@ import { AjustesModal } from './components/AjustesModal';
 import { PuzzleGame } from './components/PuzzleGame';
 import { WordGuessGame } from './components/WordGuessGame';
 import { MemoryGame } from './components/MemoryGame';
+import adventureBg from './assets/images/dr_adventure_bg_1779859329492.png';
 import { 
   Trophy, Coins, Gem, Settings, Users, Shield, 
   MapPin, Clock, Award, Check, MessageSquare, 
@@ -120,6 +122,20 @@ export default function App() {
 
   // --- Live Notifications banners ---
   const [liveBanner, setLiveBanner] = useState<string | null>(null);
+
+  // --- Dynamic Background Preloader to support Netlify static background ---
+  const [bgImage, setBgImage] = useState<string>(adventureBg);
+
+  useEffect(() => {
+    const img = new Image();
+    img.src = '/images/fondo.png';
+    img.onload = () => {
+      setBgImage('/images/fondo.png');
+    };
+    img.onerror = () => {
+      setBgImage(adventureBg);
+    };
+  }, []);
 
   // --- Auto Save to LocalStorage ---
   useEffect(() => {
@@ -552,7 +568,7 @@ export default function App() {
   };
 
   return (
-    <div id="game-app-root" className="min-h-screen bg-[#030712] text-slate-100 flex flex-col font-sans select-none overflow-x-hidden relative" style={{ backgroundImage: "linear-gradient(rgba(5, 11, 24, 0.65), rgba(3, 7, 18, 0.88)), url('/src/assets/images/dr_adventure_bg_1779859329492.png')", backgroundSize: 'cover', backgroundAttachment: 'fixed', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}>
+    <div id="game-app-root" className="min-h-screen bg-[#030712] text-slate-100 flex flex-col font-sans select-none overflow-x-hidden relative" style={{ backgroundImage: `linear-gradient(rgba(5, 11, 24, 0.65), rgba(3, 7, 18, 0.88)), url('${bgImage}')`, backgroundSize: 'cover', backgroundAttachment: 'fixed', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}>
       
       {/* 1. TOP LIVE SUCCESS BANNER NOTIFIER */}
       {liveBanner && (
